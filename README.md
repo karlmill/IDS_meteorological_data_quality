@@ -1,12 +1,28 @@
-This is our repo for the project for the subject Introduction to Data Science (LTAT.02.002)
+# Meteorological Data Quality Assessment (D12)
+
+Project for the course Introduction to Data Science (LTAT.02.002).
 
 Team members:
 - Rasmus Raie
 - Artur Ilumäe
 - Karl Miller
 
-The goal of this project is to clean up the data in the public database and make a weather prediction model using Estonia's meteorological data for each station in the country. The motivation for this project is for us to be able to actually clean the data for people to use in the future. The current format is quite messy and could use some work.
+## Motivation and goal
+Estonia's public meteorological data is in a messy format that is hard to use.
+Our goal is to clean it into a usable table and build a model that predicts the
+next day's mean air temperature for each station. Measurements that differ a lot
+from the prediction can be flagged as possible errors.
 
-The repository includes a couple of files: The project jupyter notebook, The original data, Our cleaned data (both in .csv format).
+## Files
+- `IDS2026_HW10.ipynb` – data cleaning, model, evaluation and graphs
+- `f_kliima_paev20261108204219.csv` – original data (25 stations, Jan 2025 – Nov 2026)
+- `cleaned_data.csv` – cleaned data: one row per station per day
 
-If someone was to repeat our analysis now, then they would have an easier time, because the data is already cleaned up and in a usable format. They would just have to pick a prediction model to use and split it to their liking to test the model. It would still require some tweaking to get predictions on all the attributes provided and dealing with stations that don't measure certain attributes.
+## How to repeat the analysis
+1. Install Python 3 and the packages: `pip install pandas numpy scikit-learn matplotlib`
+2. Put the original CSV in the same folder as the notebook.
+3. Run all notebook cells from top to bottom.
+
+## Limitations
+Not all stations measure every attribute (e.g. radiation, sunshine), so some
+columns contain missing values. The model currently predicts only mean temperature.
